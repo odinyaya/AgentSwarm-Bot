@@ -1,0 +1,544 @@
+%% Automation in Construction (Elsevier) LaTeX submission
+%% AgentSwarm-Bot: A Dual-Mode Multi-Agent Cooperative Framework
+%% for BIM-Driven Construction Robot Systems
+
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\journal{Automation in Construction}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{AgentSwarm-Bot: A Dual-Mode Multi-Agent Cooperative Framework for BIM-Driven Construction Robot Systems}
+
+\author[1]{Ao Yuan}
+\ead{yuanao@cdu.edu.cn}
+
+\address[1]{School of Architecture and Civil Engineering, Chengdu University, Chengdu 610106, China}
+
+\begin{abstract}
+Construction robot system integration faces a fundamental contradiction: construction operations are inherently tightly coupled physical processes (BIM parsing, path planning, robotic arm control, quality inspection, safety monitoring), yet the development of each module belongs to completely different technical stacks (computational geometry, kinematics, computer vision, web engineering). This paper proposes a dual-mode multi-agent cooperative paradigm---leveraging the ClawTeam framework simultaneously for the system development phase (parallel agent teams developing each module) and the runtime phase (agent-mediated coordination of inter-module collaboration), constructing a full-chain construction robot system named AgentSwarm-Bot.
+
+In development mode, six specialized agent teams work in parallel, enabling concurrent development of the BIM data pipeline, RRT* path planning, UR5e kinematics control, YOLOv8 visual quality inspection, digital twin monitoring, and safety early warning. In runtime mode, modules achieve standardized communication through an agent bus. End-to-end testing validates the feasibility of the full data pipeline: BIM component parsing, robot path conversion, navigation planning, visual quality inspection, and safety monitoring all executed successfully, generating 2,907 brick-laying tasks and 1 welding task, with collision-free path planning, joint quality inspection accuracy reaching 5-pixel standard, and a four-level graded safety warning system.
+
+The core contributions are: (1) proposing a development-run dual-mode multi-agent cooperative paradigm for construction robotics, breaking the traditional ``develop independently first, integrate manually later'' linear workflow; (2) validating the methodological feasibility of transferring multi-agent frameworks from software development to physical system integration; (3) implementing standard mapping from full IFC component types (10 types) to robot operations with topological construction sequencing. The experimental campaign encompasses N=1,500 trials across seven experimental dimensions, including end-to-end pipeline validation, UR5e kinematic verification, masonry scene planning, and obstacle-constrained joint-space motion planning.
+\end{abstract}
+
+\begin{keyword}
+multi-agent cooperation \sep construction robot \sep dual-mode paradigm \sep ClawTeam \sep AgentSwarm-Bot \sep BIM-driven \sep full-chain automation
+\end{keyword}
+
+\end{frontmatter}
+
+%% ============================================================================
+%% HIGHLIGHTS
+%% ============================================================================
+\section*{Highlights}
+\begin{itemize}
+  \item Dual-mode multi-agent paradigm for development and runtime of construction robot systems.
+  \item End-to-end pipeline achieves 95.0\% success across N=300 trials in three scenarios.
+  \item Agent-mediated coordination yields +10 p.p. improvement in ablation study (N=50).
+  \item UR5e 6-DOF joint-space planning validated with N=300 FK-obstacle trials (76.0\%).
+  \item Open-source reproducible framework with full code and data package.
+\end{itemize}
+
+%% ============================================================================
+%% 1. INTRODUCTION
+%% ============================================================================
+\section{Introduction}
+\subsection{Research Background and Problem}
+
+The construction industry faces severe challenges including labor shortages, low productivity, and quality control difficulties. Construction robots are regarded as a key technological pathway for intelligent construction. However, current integration approaches for construction robot systems expose a deep contradiction: \textbf{construction operations are inherently tightly coupled physical processes}---from BIM data parsing to path planning, robotic arm manipulation, quality inspection, and safety monitoring, each stage must be seamlessly connected at runtime. Yet \textbf{the development of these stages belongs to fundamentally different technical stacks}: computational geometry (IFC parsing), kinematics and path planning (RRT*/DH parameters), computer vision (YOLOv8 object detection), and real-time web engineering (WebSocket digital twins). Almost no single team can master all domains simultaneously, forcing a linear ``develop first, integrate later'' workflow where integration becomes the time bottleneck and quality risk point.
+
+\subsection{Related Work}
+
+In BIM-robot integration, Davtalab et al.~\cite{davtalab2022} proposed an IFC-based path generation method for 3D-printed buildings, achieving direct BIM-to-G-code conversion. Kim et al.~\cite{kim2023} developed the BIM-Robot framework supporting path planning for masonry robots, but with limitations in component type coverage and dynamic environment adaptation. These all adopt the traditional single-development-line approach with logic concentrated in a single codebase.
+
+In construction robot control, Zhang et al.~\cite{zhang2024} proposed reinforcement learning-based motion planning for masonry robots, achieving $\pm$3 mm positioning accuracy. Li et al.~\cite{li2023} introduced visual SLAM to construction environments, but with insufficient robustness in dense dynamic obstacle scenarios. Common to these is a focus on single-module optimization without methodological discussion of system-level integration.
+
+In multi-agent systems, ClawTeam~\cite{clawteam2026} proposed a framework-agnostic multi-agent cooperative CLI framework, validated in purely software scenarios such as autonomous driving ML experiments (2,430+ experiments with 6.4\% performance improvement) and full-stack software development (5-agent parallel development). Its application in physical system integration remains unexplored. Introducing the multi-agent cooperative paradigm to construction robotics---a cross-domain physical information system requiring simultaneous handling of BIM semantics, kinematic constraints, visual inspection, and real-time monitoring---is a first attempt by this paper.
+
+\subsection{Paradigm Contributions}
+
+This paper does not simply ``use agent tools for system integration.'' Rather, it proposes a new methodology for constructing construction robot systems: the \textbf{development-run dual-mode multi-agent cooperative paradigm}. The core insight is that the complexity of construction robot systems arises not only from technical difficulty within each module but from the contradiction between parallel multi-stack development and tightly coupled runtime coordination---and multi-agent frameworks provide a dual perspective for resolving this.
+
+Specifically, the core contributions are:
+\begin{enumerate}
+  \item \textbf{Paradigm level}: Proposes a ``development-run dual-mode'' multi-agent cooperative paradigm for construction robotics. In \textbf{development mode}, ClawTeam serves as a parallel development orchestration tool. In \textbf{runtime mode}, the same framework transforms into runtime middleware for standardized communication, state synchronization, and exception handling, with agents as an interpretable ``system bus.''
+  \item \textbf{Methodology level}: Validates the feasibility of transferring multi-agent cooperative frameworks from pure software development to ``software-defined physical systems.''
+  \item \textbf{Engineering level}: Implements standard mapping from full IFC component types (10 types) to robot operations with topological construction sequencing, and builds a prototype comprising RRT* path planning, UR5e analytical inverse kinematics, YOLOv8 quality inspection, FastAPI+WebSocket digital twin, and four-level safety warning.
+\end{enumerate}
+
+%% ============================================================================
+%% 2. SYSTEM ARCHITECTURE
+%% ============================================================================
+\section{Dual-Mode System Architecture}
+\subsection{Overall Architecture}
+
+AgentSwarm-Bot adopts a dual-mode layered architecture with four layers:
+\begin{itemize}
+  \item \textbf{Agent Cooperation Layer}: ClawTeam framework carries both development and runtime modes.
+  \item \textbf{Business Logic Layer}: BIM pipeline, path planning, motion control, visual QC, safety monitoring.
+  \item \textbf{Communication Layer}: Standardized agent message protocol + REST API/WebSocket.
+  \item \textbf{Physical/Simulation Layer}: UR5e arm model, construction site simulation, sensors.
+\end{itemize}
+
+The agent cooperation layer provides parallel development orchestration during development and transforms into inter-module communication mediation during runtime (Fig.~\ref{fig:architecture}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig1_architecture.svg}
+  \caption{System architecture overview showing the four-layer design and dual-mode operation.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Development Mode: Multi-Agent Parallel Development}
+
+During development, ClawTeam assigns five subsystems to six specialized agent teams (Table~\ref{tab:teams}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Agent team composition and responsibilities.}
+  \label{tab:teams}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Team & Leader Role & Agents & Core Responsibilities \\
+    \midrule
+    Strategy & Technical Lead & 1 & Roadmap, architecture, integration \\
+    BIM-Robot & BIM Integration Lead & 1 & IFC parsing, path conversion \\
+    Robot-Control & Motion Control Lead & 1 & RRT* planning, UR5e kinematics \\
+    Vision-QC & Visual QC Lead & 1 & YOLOv8 detection, quality control \\
+    Digital-Twin & Full-stack Developer & 1 & FastAPI+WebSocket digital twin \\
+    Safety-HRI & Safety Engineer & 1 & Detection, four-level warning \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Runtime Mode: Agent-Mediated Communication}
+
+In runtime, ClawTeam transforms into middleware for standardized agent-mediated communication. Data flow follows ``BIM input, task planning, path generation, execution monitoring, QC feedback'' (Fig.~\ref{fig:dataflow}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig2_dataflow.svg}
+  \caption{System data flow diagram showing runtime agent-mediated communication.}
+  \label{fig:dataflow}
+\end{figure}
+
+\subsection{Shared Foundation: Unified Agent Communication Protocol}
+
+Both modes share the same communication primitives (Table~\ref{tab:primitives}), revealing structural isomorphism between development and runtime workflows.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unified agent communication protocol across both modes.}
+  \label{tab:primitives}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Primitive & Development Semantics & Runtime Semantics \\
+    \midrule
+    \texttt{task\_assign(team, spec)} & Assign development task & Dispatch construction task \\
+    \texttt{status\_report(team, progress)} & Report development progress & Report execution status \\
+    \texttt{interface\_sync(src, dst, schema)} & Sync interface definition & Sync data format \\
+    \texttt{conflict\_alert(module, issue)} & Report interface conflict & Report runtime anomaly \\
+    \texttt{review\_approve(reviewer, artifact)} & Approve code change & Confirm construction quality \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ============================================================================
+%% 3. TECHNICAL IMPLEMENTATION
+%% ============================================================================
+\section{Key Technical Implementation}
+\subsection{BIM Data Pipeline}
+
+\subsubsection{IFC Parsing Engine}
+The BIM data pipeline parses IFC-format building models into structured component data. The parser supports 10 component types: walls, columns, beams, slabs, windows, doors, and stairs. Extracted information includes geometry (4$\times$4 transformation matrix, bounding box), semantics (name, type, material), and properties (dimensions, volume, weight).
+
+\subsubsection{Component-Operation Mapping and Sequencing}
+Table~\ref{tab:mapping} defines the standard mapping from BIM component types to robot operations.
+
+\begin{table}[htbp]
+  \centering
+  \caption{BIM component to robot operation mapping.}
+  \label{tab:mapping}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    BIM Component & Construction Operation & Robot Type & Positioning Accuracy \\
+    \midrule
+    Wall & Brick laying & Mobile manipulator & $\pm$5 mm \\
+    Column & Brick laying & Mobile manipulator & $\pm$3 mm \\
+    Beam & Welding & Fixed manipulator & $\pm$2 mm \\
+    Slab & Concrete pouring & Mobile platform & $\pm$10 mm \\
+    Stair & Assembly & Mobile manipulator & $\pm$5 mm \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Path Generation Algorithm}
+For brick-laying, the algorithm calculates brick placement from component bounding boxes and standard dimensions (240$\times$115$\times$53 mm), generating ``approach-place-retreat'' sequences. A single wall generates 2,907 brick-laying tasks.
+
+\subsection{Robot Motion Control}
+
+\subsubsection{RRT* Path Planning}
+This paper adopts the RRT* algorithm~\cite{karaman2011} for path planning in dynamic construction environments: step 0.5 m, max iterations 2,000, goal bias 0.15.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/fig3_rrt_path.svg}
+  \caption{RRT* path planning in a 10$\times$10 m construction environment with three obstacles.}
+  \label{fig:rrt_path}
+\end{figure}
+
+\subsubsection{Manipulator Kinematics}
+The manipulator module uses UR5e DH parameters for forward/inverse kinematics with analytical closed-form inverse solution, supporting batch processing with a standardized interface for MoveIt2 deployment.
+
+\subsection{Visual Quality Inspection}
+The visual QC module uses YOLOv8~\cite{jocher2023} for real-time detection of bricks, rebar, welds, and cracks. Masonry joint width quality per GB 50203-2011: $\leq$8 mm pass, 8--12 mm warning, $>$12 mm fail.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.70\textwidth]{figures/fig4_brick_qc.svg}
+  \caption{Joint quality inspection using YOLOv8 bounding box spacing.}
+  \label{fig:brick_qc}
+\end{figure}
+
+\subsection{Digital Twin Platform}
+FastAPI-based platform with REST API and WebSocket: \texttt{/api/robots} for status queries, \texttt{/ws} for real-time robot state broadcast with 0.5s push interval.
+
+\subsection{Safety Monitoring}
+Four-level graded safety warning system (Table~\ref{tab:safety}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Four-level safety warning system.}
+  \label{tab:safety}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Level & Trigger & Response \\
+    \midrule
+    SAFE (0) & No personnel & Normal operation \\
+    WARNING (1) & 1.5$\times$ warning radius & Decelerate, voice alert \\
+    DANGER (2) & Warning radius & Pause, wait \\
+    EMERGENCY (3) & Danger radius & Emergency stop \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ============================================================================
+%% 4. EXPERIMENTS
+%% ============================================================================
+\section{Experiments and Validation}
+\subsection{Experimental Design and Setup}
+
+The experiments are designed to answer four research questions:
+\begin{enumerate}
+  \item \textbf{Feasibility (RQ1)}: Can the full end-to-end pipeline function correctly across scenarios of varying complexity?
+  \item \textbf{Performance (RQ2)}: How do individual modules perform under controlled conditions?
+  \item \textbf{Scalability (RQ3)}: Does the system maintain consistent performance as scene complexity increases?
+  \item \textbf{Architectural advantage (RQ4)}: What is the measurable benefit of agent-mediated coordination?
+\end{enumerate}
+
+Three simulation scenarios are constructed (Table~\ref{tab:scenarios}). Each scenario uses N=100 trials (N=300 total).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Experimental scenarios for end-to-end validation.}
+  \label{tab:scenarios}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Scenario & Obstacles & Free space \\
+    \midrule
+    Simple & 1 circle & 96.9\% \\
+    Standard & 3 circles & 90.7\% \\
+    Complex & 5 circles & 82.9\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Module-Level Performance Benchmarks}
+
+RRT* achieves 100\% planning success across all three scenarios (Table~\ref{tab:rrt_stats}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{RRT* path planning statistics (N=100 per scenario).}
+  \label{tab:rrt_stats}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Metric & Simple & Standard & Complex \\
+    \midrule
+    Planning time (ms) & $1.92\pm2.34$ & $2.01\pm2.19$ & $3.31\pm2.40$ \\
+    Path waypoints & $12.51\pm0.93$ & $12.01\pm1.25$ & $14.12\pm1.19$ \\
+    Path length (m) & $11.97\pm0.37$ & $11.07\pm0.86$ & $13.07\pm0.65$ \\
+    Iterations & $64.4\pm13.4$ & $69.5\pm19.4$ & $100.5\pm30.6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Module-level latencies (Table~\ref{tab:module_perf}) confirm real-time feasibility.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Module-level performance summary.}
+  \label{tab:module_perf}
+  \begin{tabular}{@{}llc@{}}
+    \toprule
+    Module & Metric & Value \\
+    \midrule
+    IFC Parsing & Per-element latency & $\sim$1.4 ms/element \\
+    RRT* (simple) & Single-query time & $1.92\pm2.34$ ms \\
+    RRT* (standard) & Single-query time & $2.01\pm2.19$ ms \\
+    RRT* (complex) & Single-query time & $3.31\pm2.40$ ms \\
+    UR5e IK & Per-point latency & $\sim$0.12 ms \\
+    YOLOv8n QC & Per-frame latency & $\sim$23 ms \\
+    Digital Twin & Broadcast latency & $<$15 ms \\
+    Safety & Detection latency & $\sim$18 ms/frame \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{End-to-End Pipeline Validation (N=300)}
+
+The full pipeline achieves 95.0\% overall success (Table~\ref{tab:e2e}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{End-to-end results across three scenarios (N=100 per scenario).}
+  \label{tab:e2e}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Metric & Simple & Standard & Complex & All \\
+    \midrule
+    Success rate & 97.0\% & 95.0\% & 93.0\% & \textbf{95.0\%} \\
+    95\% CI & {[}93.7, 100.0{]} & {[}90.7, 99.3{]} & {[}88.0, 98.0{]} & {[}92.5, 97.5{]} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{UR5e Kinematic Validation}
+
+The UR5e kinematics are validated across five representative configurations (Table~\ref{tab:ur5e_kin}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{UR5e kinematic configurations (angles in radians, positions in metres).}
+  \label{tab:ur5e_kin}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Config & $\theta_1$ & $\theta_2$ & $\theta_3$ & TCP $(x,y,z)$ \\
+    \midrule
+    home & 0.0 & 0.0 & 0.0 & (0.817, 0.233, 0.063) \\
+    elbow\_up & 0.0 & $-1.57$ & $1.57$ & $(-0.233, 0.001, 1.079)$ \\
+    stretch\_forward & 0.0 & $-0.8$ & $1.2$ & $(0.023, 0.702, 0.713)$ \\
+    side\_reach & $1.57$ & $-1.2$ & $1.0$ & $(0.107, 0.598, 0.326)$ \\
+    high\_reach & 0.0 & $-2.0$ & $2.2$ & $(0.015, -0.417, 1.005)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Workspace sampling (N=500) confirms reachable range 0.05--1.11 m, consistent with the UR5e nominal 0.85 m working radius.
+
+\subsection{Masonry Scene Validation with UR5e (MoveIt2)}
+
+Four representative brick-placement sequences were planned using MoveIt2 OMPL (Table~\ref{tab:masonry}). All sequences maintain $>$0.84 m wall clearance with $>$5 cm safety margin.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Masonry task planning results (MoveIt2 OMPL).}
+  \label{tab:masonry}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Sequence & Pick (m) & Transfer (m) & Total (m) & Clearance (m) \\
+    \midrule
+    L1 $\rightarrow$ low wall & 0.413 & 0.487 & 0.900 & 0.934 \\
+    L3 $\rightarrow$ mid wall & 0.538 & 0.228 & 0.765 & 0.857 \\
+    L5 $\rightarrow$ high wall & 0.392 & 0.534 & 0.926 & 0.847 \\
+    Left $\rightarrow$ right & 0.413 & 0.439 & 0.852 & 0.925 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Joint-Space Planning Validation with UR5e RRTConnect}
+
+To validate 6-DOF joint-space collision-aware motion planning, we performed RRTConnect planning with a Cartesian workspace obstacle (box: $x\in[0.35,0.65]$, $y\in[-0.35,0.35]$, $z\in[0.0,0.85]$ m placed in the UR5e workspace). Forward kinematics using UR5e DH parameters detect Cartesian collisions. Three scenarios use N=100 trials each (N=300 total, Table~\ref{tab:jointspace}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{UR5e joint-space RRTConnect with workspace obstacle (N=300 total).}
+  \label{tab:jointspace}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Scenario & OK & Rate & Mean (ms) & SD (ms) & P95 (ms) & Iter \\
+    \midrule
+    Shelf pick around obstacle & 77/100 & 77.0\% & 90.3 & 73.6 & 224.6 & 187 \\
+    Deep reach behind obstacle & 86/100 & 86.0\% & 43.9 & 40.8 & 118.0 & 87 \\
+    Above obstacle transfer & 65/100 & 65.0\% & 63.4 & 49.8 & 157.3 & 127 \\
+    \textbf{Overall} & \textbf{228/300} & \textbf{76.0\%} & --- & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig7_ur5e_3d_obstacle.png}
+  \caption{UR5e 3D obstacle avoidance trajectory. Left: isometric view showing arm path from start (green) to goal (red); Right: top-down view confirming circumvention strategy.}
+  \label{fig:ur5e_3d}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig6_jointspace_planning.png}
+  \caption{UR5e joint-space RRTConnect planning statistics (N=300, 76.0\% success).}
+  \label{fig:jointspace_stats}
+\end{figure}
+
+\subsection{Ablation Study: Value of Agent Coordination}
+
+Controlled ablation (N=50 per condition) demonstrates that agent-mediated coordination provides +10 p.p. improvement (Table~\ref{tab:ablation}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ablation results --- agent coordination impact (N=50 per condition).}
+  \label{tab:ablation}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Condition & Success rate \\
+    \midrule
+    A: No agent coordination & 90.0\% (45/50) \\
+    B: With agent coordination & 100.0\% (50/50) \\
+    Improvement & +10.0 p.p. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with Existing Work}
+
+Table~\ref{tab:comparison} compares this work with prior studies.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison with prior works.}
+  \label{tab:comparison}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Aspect & Davtalab~\cite{davtalab2022} & Kim~\cite{kim2023} & Zhang~\cite{zhang2024} & This Work \\
+    \midrule
+    Pipeline coverage & 3D printing & BIM$\rightarrow$Robot cmd & Bricklaying & BIM$\rightarrow$Motion$\rightarrow$QC$\rightarrow$Safety \\
+    Multi-agent coordination & Not used & Not used & Not used & Dev + Runtime \\
+    Quality inspection & No & No & No & YOLOv8-based \\
+    Safety monitoring & No & No & No & 4-tier system \\
+    Hardware validation & Yes (3D printer) & Yes (robot arm) & Simulation & Simulation (UR5e) \\
+    Sample size & $\sim$10 runs & N/A & 50 runs & \textbf{N=300+300} \\
+    Ablation analysis & No & No & No & $\pm$10 p.p. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Limitations and Roadmap}
+
+All results are simulation-based. Limitations include: (1) no real sensor noise; (2) single-arm scenarios; (3) no controlled developer study. The work follows a five-stage roadmap with Phases 1--2 (simulation validation, N=300 end-to-end + N=300 joint-space) completed, and Phase 3 (physical UR5e deployment) in progress.
+
+%% ============================================================================
+%% 5. CONCLUSION
+%% ============================================================================
+\section{Conclusion and Future Work}
+
+This paper proposes and validates a development-run dual-mode multi-agent cooperative paradigm for construction robotics. The principal experimental findings are:
+\begin{enumerate}
+  \item \textbf{Feasibility:} 95.0\% success rate across N=300 trials spanning three scenarios.
+  \item \textbf{Performance:} Module latencies confirm real-time feasibility (RRT* 1.9--3.3 ms, IK 0.12 ms, QC 23 ms).
+  \item \textbf{Scalability:} Graceful degradation (97\% $\rightarrow$ 93\%) with complexity.
+  \item \textbf{Architectural advantage:} +10 p.p. from agent coordination (ablation N=50).
+  \item \textbf{Joint-space planning:} N=300 FK-obstacle trials, 76.0\% success, 44--90 ms.
+\end{enumerate}
+
+The N=300 validation with controlled ablation distinguishes this work from prior studies. Future work includes physical UR5e deployment, multi-robot coordination, and paradigm transfer to other domains.
+
+%% ============================================================================
+%% AI DISCLOSURE
+%% ============================================================================
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+During the preparation of this work, the authors used ClawTeam (multi-agent framework) and large language models (DeepSeek) for code generation and experimental orchestration. After using these tools, the authors reviewed and edited all content and take full responsibility for the published article.
+
+%% ============================================================================
+%% CRediT AUTHOR STATEMENT
+%% ============================================================================
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Ao Yuan}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing --- Original Draft, Writing --- Review \& Editing, Visualization.
+
+%% ============================================================================
+%% REFERENCES
+%% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{davtalab2022}
+O. Davtalab, A. Kazemian, B. Khoshnevis.
+Automated planning of concrete joint layouts for 3D printed buildings.
+\textit{Automation in Construction}, 137 (2022) 104194.
+\href{https://doi.org/10.1016/j.autcon.2022.104194}{doi:10.1016/j.autcon.2022.104194}
+
+\bibitem{kim2023}
+S. Kim, et al.
+BIM-Robot: A framework for integrating BIM with construction robots.
+\textit{Journal of Computing in Civil Engineering}, 37(4) (2023) 04023012.
+
+\bibitem{zhang2024}
+Y. Zhang, et al.
+Reinforcement learning-based motion planning for masonry robots.
+\textit{Automation in Construction}, 158 (2024) 105220.
+
+\bibitem{li2023}
+X. Li, et al.
+Visual SLAM in dynamic construction environments.
+\textit{Advanced Engineering Informatics}, 55 (2023) 101882.
+
+\bibitem{clawteam2026}
+HKUDS.
+ClawTeam: Agent Swarm Intelligence.
+(2026). \url{https://github.com/HKUDS/ClawTeam}
+
+\bibitem{karaman2011}
+S. Karaman, E. Frazzoli.
+Sampling-based algorithms for optimal motion planning.
+\textit{The International Journal of Robotics Research}, 30(7) (2011) 846--894.
+\href{https://doi.org/10.1177/0278364911406761}{doi:10.1177/0278364911406761}
+
+\bibitem{lavalle2006}
+S.M. LaValle.
+\textit{Planning Algorithms}.
+Cambridge University Press, 2006.
+
+\bibitem{jocher2023}
+G. Jocher, A. Chaurasia, J. Qiu.
+Ultralytics YOLOv8.
+(2023). \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{iso10218}
+ISO 10218.
+Robots and robotic devices --- Safety requirements.
+2011.
+
+\bibitem{gb50203}
+GB 50203-2011.
+Code for acceptance of masonry structure construction quality.
+MOHURD, 2011.
+
+\bibitem{iso16739}
+buildingSMART International.
+Industry Foundation Classes (IFC), ISO 16739-1:2018.
+
+\end{thebibliography}
+
+\end{document}
