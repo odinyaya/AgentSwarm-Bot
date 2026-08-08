@@ -93,7 +93,7 @@ results = []
 for sc in SCENARIOS:
     s0, g0 = np.array(sc["start"]), np.array(sc["goal"])
     noise = sc["noise"]
-    times, iters = [], []
+    times, iters, path_lens = [], [], []
     
     for t in range(N):
         s = np.clip(s0 + np.random.uniform(-noise, noise, 6), JNT_LIMITS[:,0], JNT_LIMITS[:,1])
@@ -140,7 +140,10 @@ for sc in SCENARIOS:
                         path_b, idx = [], qi_b
                         while idx >= 0: path_b.append(tb[idx][0]); idx = tb[idx][1]
                         dt = (time.perf_counter() - t0) * 1000
-                        times.append(dt); iters.append(it+1)
+                        full_path = path_a + path_b
+                        plen = sum(float(np.linalg.norm(full_path[i+1] - full_path[i]))
+                                   for i in range(len(full_path)-1))
+                        times.append(dt); iters.append(it+1); path_lens.append(plen)
                         found = True
                         break
                     
@@ -174,6 +177,8 @@ for sc in SCENARIOS:
         "mean_ms": round(avg_t, 1), "std_ms": round(std_t, 1),
         "median_ms": round(p50, 1), "p95_ms": round(p95, 1),
         "avg_iterations": round(np.mean(iters), 0) if iters else 0,
+        "path_rad_mean": round(float(np.mean(path_lens)), 2) if path_lens else 0,
+        "path_rad_std": round(float(np.std(path_lens)), 2) if path_lens else 0,
     })
 
 total_ok = sum(r["successes"] for r in results)

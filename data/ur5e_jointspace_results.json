@@ -6,33 +6,39 @@
       "n": 50,
       "successes": 50,
       "success_rate_pct": 100.0,
-      "mean_ms": 7.2,
-      "std_ms": 1.0,
-      "median_ms": 7.1,
-      "p95_ms": 8.4,
-      "avg_iterations": 1.0
+      "mean_ms": 7.5,
+      "std_ms": 2.4,
+      "median_ms": 7.0,
+      "p95_ms": 9.3,
+      "avg_iterations": 1.0,
+      "path_rad_mean": 3.33,
+      "path_rad_std": 0.13
     },
     {
       "scenario": "Deep reach behind obstacle",
       "n": 50,
       "successes": 50,
       "success_rate_pct": 100.0,
-      "mean_ms": 5.5,
-      "std_ms": 0.5,
+      "mean_ms": 5.4,
+      "std_ms": 0.4,
       "median_ms": 5.4,
-      "p95_ms": 6.3,
-      "avg_iterations": 1.0
+      "p95_ms": 6.0,
+      "avg_iterations": 1.0,
+      "path_rad_mean": 2.76,
+      "path_rad_std": 0.12
     },
     {
       "scenario": "Above obstacle transfer",
       "n": 50,
       "successes": 50,
       "success_rate_pct": 100.0,
-      "mean_ms": 2.5,
-      "std_ms": 0.4,
+      "mean_ms": 2.4,
+      "std_ms": 0.5,
       "median_ms": 2.4,
-      "p95_ms": 3.3,
-      "avg_iterations": 1.0
+      "p95_ms": 3.2,
+      "avg_iterations": 1.0,
+      "path_rad_mean": 1.25,
+      "path_rad_std": 0.12
     }
   ],
   "total": {
