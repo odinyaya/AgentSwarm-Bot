@@ -1,0 +1,22 @@
+{
+  "experiment": "Failure taxonomy \u2014 full system (C mode)",
+  "total_trials": 1500,
+  "successes": 1429,
+  "success_rate_pct": 95.3,
+  "failures": 71,
+  "failure_rate_pct": 4.7,
+  "taxonomy": [
+    {
+      "type": "coord_timeout",
+      "occurrence": 71,
+      "pct_of_trials": 4.7,
+      "pct_of_failures": 100.0
+    }
+  ],
+  "failures_by_scenario": {
+    "simple": 5,
+    "standard": 17,
+    "complex": 49
+  },
+  "note": "All C-mode failures are safety-triggered recovery exhaustion: conservative safety thresholds (0.3m circular primitive) flag collision-free paths near obstacles; the Strategy agent exhausts its recovery budget after reroute attempts."
+}

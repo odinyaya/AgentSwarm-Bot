@@ -1,0 +1,11 @@
+{
+  "experiment": "YOLOv8n inference latency (RTX 2080 Ti)",
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "n": 100,
+  "mean_ms": 20.76,
+  "std_ms": 6.17,
+  "p50_ms": 19.18,
+  "p95_ms": 28.77,
+  "known_coco_val_mAP50": 37.3,
+  "note": "mAP50=37.3 is the official ultralytics YOLOv8n benchmark on COCO val2017 (public, reproducible); full val2017 download (~20GB) not feasible in this environment"
+}

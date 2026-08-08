@@ -1,0 +1,84 @@
+{
+  "date": "2026-08-08 23:51:25",
+  "n_per_condition": 300,
+  "scenarios": {
+    "simple": {
+      "A": {
+        "n": 300,
+        "successes": 262,
+        "success_rate_pct": 87.3,
+        "fails": {
+          "safety_alert": 38
+        }
+      },
+      "B": {
+        "n": 300,
+        "successes": 297,
+        "success_rate_pct": 99.0,
+        "fails": {
+          "safety_alert": 3
+        }
+      },
+      "C": {
+        "n": 300,
+        "successes": 297,
+        "success_rate_pct": 99.0,
+        "fails": {
+          "coord_timeout": 3
+        }
+      }
+    },
+    "standard": {
+      "A": {
+        "n": 300,
+        "successes": 201,
+        "success_rate_pct": 67.0,
+        "fails": {
+          "safety_alert": 99
+        }
+      },
+      "B": {
+        "n": 300,
+        "successes": 287,
+        "success_rate_pct": 95.7,
+        "fails": {
+          "safety_alert": 13
+        }
+      },
+      "C": {
+        "n": 300,
+        "successes": 287,
+        "success_rate_pct": 95.7,
+        "fails": {
+          "coord_timeout": 13
+        }
+      }
+    },
+    "complex": {
+      "A": {
+        "n": 300,
+        "successes": 145,
+        "success_rate_pct": 48.3,
+        "fails": {
+          "safety_alert": 155
+        }
+      },
+      "B": {
+        "n": 300,
+        "successes": 269,
+        "success_rate_pct": 89.7,
+        "fails": {
+          "safety_alert": 31
+        }
+      },
+      "C": {
+        "n": 300,
+        "successes": 269,
+        "success_rate_pct": 89.7,
+        "fails": {
+          "coord_timeout": 31
+        }
+      }
+    }
+  }
+}

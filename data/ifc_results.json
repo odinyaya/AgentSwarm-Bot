@@ -1,0 +1,273 @@
+{
+  "experiment": "IFC parsing benchmark (buildingSMART Sample-Test-Files)",
+  "date": "2026-08-08 23:47:24",
+  "files_total": 23,
+  "overall_classification_rate_pct": 100.0,
+  "results": [
+    {
+      "file": "Building-Architecture.ifc",
+      "version": "IFC4",
+      "total_elements": 15,
+      "structural_elements": 8,
+      "classified": 8,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 12.79,
+      "operations": {
+        "Bricklaying": 4,
+        "Casting": 3,
+        "Assembly": 1
+      }
+    },
+    {
+      "file": "Building-Hvac.ifc",
+      "version": "IFC4",
+      "total_elements": 6,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 8.15,
+      "operations": {}
+    },
+    {
+      "file": "Building-Landscaping.ifc",
+      "version": "IFC4",
+      "total_elements": 7,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 53.74,
+      "operations": {}
+    },
+    {
+      "file": "Building-Structural.ifc",
+      "version": "IFC4",
+      "total_elements": 18,
+      "structural_elements": 11,
+      "classified": 11,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 13.54,
+      "operations": {
+        "Bricklaying": 4,
+        "Welding": 6,
+        "Assembly": 1
+      }
+    },
+    {
+      "file": "Infra-Bridge.ifc",
+      "version": "IFC4",
+      "total_elements": 57,
+      "structural_elements": 24,
+      "classified": 24,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 77.05,
+      "operations": {
+        "Bricklaying": 4,
+        "Masonry": 7,
+        "Welding": 8,
+        "Casting": 3,
+        "Assembly": 2
+      }
+    },
+    {
+      "file": "Infra-Landscaping.ifc",
+      "version": "IFC4",
+      "total_elements": 112,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 131.59,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Plumbing.ifc",
+      "version": "IFC4",
+      "total_elements": 29,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 22.56,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Rail.ifc",
+      "version": "IFC4",
+      "total_elements": 75,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 12.41,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Road.ifc",
+      "version": "IFC4",
+      "total_elements": 55,
+      "structural_elements": 32,
+      "classified": 32,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 20.89,
+      "operations": {
+        "Casting": 32
+      }
+    },
+    {
+      "file": "basin-tessellation.ifc",
+      "version": "IFC4",
+      "total_elements": 1,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 1.74,
+      "operations": {}
+    },
+    {
+      "file": "column-straight-rectangle-tessellation.ifc",
+      "version": "IFC4",
+      "total_elements": 1,
+      "structural_elements": 1,
+      "classified": 1,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 1.26,
+      "operations": {
+        "Masonry": 1
+      }
+    },
+    {
+      "file": "tessellated-item.ifc",
+      "version": "IFC4",
+      "total_elements": 1,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 1.03,
+      "operations": {}
+    },
+    {
+      "file": "tessellation-with-individual-colors.ifc",
+      "version": "IFC4",
+      "total_elements": 1,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 1.15,
+      "operations": {}
+    },
+    {
+      "file": "wall-with-opening-and-window.ifc",
+      "version": "IFC4",
+      "total_elements": 3,
+      "structural_elements": 2,
+      "classified": 2,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 1.5,
+      "operations": {
+        "Bricklaying": 1,
+        "Frame installation": 1
+      }
+    },
+    {
+      "file": "Building-Architecture.ifc",
+      "version": "IFC4X3",
+      "total_elements": 15,
+      "structural_elements": 8,
+      "classified": 8,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 11.87,
+      "operations": {
+        "Bricklaying": 4,
+        "Casting": 3,
+        "Assembly": 1
+      }
+    },
+    {
+      "file": "Building-Hvac.ifc",
+      "version": "IFC4X3",
+      "total_elements": 6,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 8.56,
+      "operations": {}
+    },
+    {
+      "file": "Building-Landscaping.ifc",
+      "version": "IFC4X3",
+      "total_elements": 7,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 57.2,
+      "operations": {}
+    },
+    {
+      "file": "Building-Structural.ifc",
+      "version": "IFC4X3",
+      "total_elements": 18,
+      "structural_elements": 11,
+      "classified": 11,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 14.2,
+      "operations": {
+        "Bricklaying": 4,
+        "Welding": 6,
+        "Assembly": 1
+      }
+    },
+    {
+      "file": "Infra-Bridge.ifc",
+      "version": "IFC4X3",
+      "total_elements": 50,
+      "structural_elements": 24,
+      "classified": 24,
+      "classification_rate_pct": 100.0,
+      "parse_ms": 79.28,
+      "operations": {
+        "Bricklaying": 4,
+        "Masonry": 7,
+        "Welding": 8,
+        "Casting": 3,
+        "Assembly": 2
+      }
+    },
+    {
+      "file": "Infra-Landscaping.ifc",
+      "version": "IFC4X3",
+      "total_elements": 112,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 142.04,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Plumbing.ifc",
+      "version": "IFC4X3",
+      "total_elements": 29,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 25.44,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Rail.ifc",
+      "version": "IFC4X3",
+      "total_elements": 75,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 13.1,
+      "operations": {}
+    },
+    {
+      "file": "Infra-Road.ifc",
+      "version": "IFC4X3",
+      "total_elements": 55,
+      "structural_elements": 0,
+      "classified": 0,
+      "classification_rate_pct": null,
+      "parse_ms": 21.95,
+      "operations": {}
+    }
+  ]
+}

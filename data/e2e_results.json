@@ -1,0 +1,30 @@
+{
+  "date": "2026-08-08 23:51:25",
+  "scenarios": {
+    "simple": {
+      "n": 100,
+      "successes": 99,
+      "success_rate_pct": 99.0,
+      "fails": {
+        "coord_timeout": 1
+      }
+    },
+    "standard": {
+      "n": 100,
+      "successes": 98,
+      "success_rate_pct": 98.0,
+      "fails": {
+        "coord_timeout": 2
+      }
+    },
+    "complex": {
+      "n": 100,
+      "successes": 91,
+      "success_rate_pct": 91.0,
+      "fails": {
+        "coord_timeout": 9
+      }
+    }
+  },
+  "overall": 96.0
+}

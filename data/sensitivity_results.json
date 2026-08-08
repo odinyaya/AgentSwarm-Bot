@@ -1,0 +1,74 @@
+{
+  "experiment": "sim-to-real sensitivity analysis (complex scenario)",
+  "date": "2026-08-08 23:50:24",
+  "qc_sensor_noise": {
+    "0.5": {
+      "sigma_mm": 0.5,
+      "qc_pass_rate_pct": 100.0
+    },
+    "1.0": {
+      "sigma_mm": 1.0,
+      "qc_pass_rate_pct": 98.0
+    },
+    "2.0": {
+      "sigma_mm": 2.0,
+      "qc_pass_rate_pct": 83.3
+    },
+    "3.0": {
+      "sigma_mm": 3.0,
+      "qc_pass_rate_pct": 75.4
+    },
+    "5.0": {
+      "sigma_mm": 5.0,
+      "qc_pass_rate_pct": 68.0
+    },
+    "8.0": {
+      "sigma_mm": 8.0,
+      "qc_pass_rate_pct": 57.4
+    }
+  },
+  "execution_error": {
+    "0.0": {
+      "exec_eps_m": 0.0,
+      "success_rate_pct": 100.0
+    },
+    "0.02": {
+      "exec_eps_m": 0.02,
+      "success_rate_pct": 99.5
+    },
+    "0.05": {
+      "exec_eps_m": 0.05,
+      "success_rate_pct": 98.5
+    },
+    "0.1": {
+      "exec_eps_m": 0.1,
+      "success_rate_pct": 93.5
+    },
+    "0.2": {
+      "exec_eps_m": 0.2,
+      "success_rate_pct": 73.5
+    }
+  },
+  "communication_latency": {
+    "0": {
+      "delay_per_recovery_ms": 0,
+      "success_rate_pct": 90.0,
+      "additional_timeouts_pct": 0.0
+    },
+    "100": {
+      "delay_per_recovery_ms": 100,
+      "success_rate_pct": 90.0,
+      "additional_timeouts_pct": 0.0
+    },
+    "300": {
+      "delay_per_recovery_ms": 300,
+      "success_rate_pct": 90.0,
+      "additional_timeouts_pct": 10.0
+    },
+    "500": {
+      "delay_per_recovery_ms": 500,
+      "success_rate_pct": 90.0,
+      "additional_timeouts_pct": 10.0
+    }
+  }
+}

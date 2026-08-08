@@ -1,0 +1,51 @@
+{
+  "experiment": "2D RRT* benchmark (3 scenarios x N=300)",
+  "date": "2026-08-08 23:42:32",
+  "seed": 42,
+  "scenarios": {
+    "simple": {
+      "n": 300,
+      "successes": 300,
+      "success_rate_pct": 100.0,
+      "time_mean_ms": 4.538,
+      "time_std_ms": 3.368,
+      "time_p95_ms": 11.293,
+      "length_mean_m": 6.454,
+      "length_std_m": 2.735,
+      "fails": {
+        "invalid_endpoints": 0,
+        "max_iter": 0
+      }
+    },
+    "standard": {
+      "n": 300,
+      "successes": 300,
+      "success_rate_pct": 100.0,
+      "time_mean_ms": 7.378,
+      "time_std_ms": 7.527,
+      "time_p95_ms": 19.351,
+      "length_mean_m": 7.002,
+      "length_std_m": 2.981,
+      "fails": {
+        "invalid_endpoints": 0,
+        "max_iter": 0
+      }
+    },
+    "complex": {
+      "n": 300,
+      "successes": 300,
+      "success_rate_pct": 100.0,
+      "time_mean_ms": 10.639,
+      "time_std_ms": 16.314,
+      "time_p95_ms": 35.768,
+      "length_mean_m": 7.094,
+      "length_std_m": 3.166,
+      "fails": {
+        "invalid_endpoints": 0,
+        "max_iter": 0
+      }
+    }
+  },
+  "overall_success_rate_pct": 100.0,
+  "trials": 900
+}

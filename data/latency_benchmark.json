@@ -1,0 +1,62 @@
+{
+  "simple": {
+    "path_conversion_ms": [
+      0.001,
+      0.0
+    ],
+    "rrt_star_planning_ms": [
+      1.161,
+      0.176
+    ],
+    "qc_check_ms": [
+      0.001,
+      0.002
+    ],
+    "safety_assessment_ms": [
+      0.011,
+      0.003
+    ]
+  },
+  "standard": {
+    "path_conversion_ms": [
+      0.001,
+      0.0
+    ],
+    "rrt_star_planning_ms": [
+      1.514,
+      0.145
+    ],
+    "qc_check_ms": [
+      0.001,
+      0.0
+    ],
+    "safety_assessment_ms": [
+      0.029,
+      0.002
+    ]
+  },
+  "complex": {
+    "path_conversion_ms": [
+      0.001,
+      0.0
+    ],
+    "rrt_star_planning_ms": [
+      3.163,
+      0.195
+    ],
+    "qc_check_ms": [
+      0.001,
+      0.0
+    ],
+    "safety_assessment_ms": [
+      0.045,
+      0.003
+    ]
+  },
+  "aggregate_mean": {
+    "path_conversion_ms": 0.001,
+    "rrt_star_planning_ms": 1.946,
+    "qc_check_ms": 0.001,
+    "safety_assessment_ms": 0.028
+  }
+}

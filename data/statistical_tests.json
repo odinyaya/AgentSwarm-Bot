@@ -1,0 +1,151 @@
+{
+  "method": "Fisher exact test (two-sided), Bonferroni correction k=9 comparisons",
+  "ablation": [
+    {
+      "scenario": "simple",
+      "pair": "A-B",
+      "p_raw": 3.599484468030959e-09,
+      "p_bonf": 3.239536021227863e-08,
+      "or": 0.06964380648591174,
+      "sig": "***"
+    },
+    {
+      "scenario": "simple",
+      "pair": "A-C",
+      "p_raw": 3.599484468030959e-09,
+      "p_bonf": 3.239536021227863e-08,
+      "or": 0.06964380648591174,
+      "sig": "***"
+    },
+    {
+      "scenario": "simple",
+      "pair": "B-C",
+      "p_raw": 1.0,
+      "p_bonf": 1.0,
+      "or": 1.0,
+      "sig": "ns"
+    },
+    {
+      "scenario": "standard",
+      "pair": "A-B",
+      "p_raw": 7.964247581210013e-21,
+      "p_bonf": 7.167822823089012e-20,
+      "or": 0.0919649456234822,
+      "sig": "***"
+    },
+    {
+      "scenario": "standard",
+      "pair": "A-C",
+      "p_raw": 7.964247581210013e-21,
+      "p_bonf": 7.167822823089012e-20,
+      "or": 0.0919649456234822,
+      "sig": "***"
+    },
+    {
+      "scenario": "standard",
+      "pair": "B-C",
+      "p_raw": 1.0,
+      "p_bonf": 1.0,
+      "or": 1.0,
+      "sig": "ns"
+    },
+    {
+      "scenario": "complex",
+      "pair": "A-B",
+      "p_raw": 3.6176876400190764e-29,
+      "p_bonf": 3.255918876017169e-28,
+      "or": 0.10780669144981413,
+      "sig": "***"
+    },
+    {
+      "scenario": "complex",
+      "pair": "A-C",
+      "p_raw": 3.6176876400190764e-29,
+      "p_bonf": 3.255918876017169e-28,
+      "or": 0.10780669144981413,
+      "sig": "***"
+    },
+    {
+      "scenario": "complex",
+      "pair": "B-C",
+      "p_raw": 1.0,
+      "p_bonf": 1.0,
+      "or": 1.0,
+      "sig": "ns"
+    }
+  ],
+  "unseen": [
+    {
+      "scenario": "simple",
+      "pair": "A-B",
+      "p_raw": 0.8598751052249517,
+      "p_bonf": 1.0,
+      "or": 1.1332445036642238,
+      "sig": "ns"
+    },
+    {
+      "scenario": "simple",
+      "pair": "A-C",
+      "p_raw": 1.7067730391875857e-05,
+      "p_bonf": 0.00015360957352688272,
+      "or": 0.0430622009569378,
+      "sig": "***"
+    },
+    {
+      "scenario": "simple",
+      "pair": "B-C",
+      "p_raw": 3.7592178026546717e-06,
+      "p_bonf": 3.383296022389205e-05,
+      "or": 0.037999037999038,
+      "sig": "***"
+    },
+    {
+      "scenario": "standard",
+      "pair": "A-B",
+      "p_raw": 0.4723435771767177,
+      "p_bonf": 1.0,
+      "or": 0.7800586510263929,
+      "sig": "ns"
+    },
+    {
+      "scenario": "standard",
+      "pair": "A-C",
+      "p_raw": 1.080658670501752e-13,
+      "p_bonf": 9.725928034515767e-13,
+      "or": 0.025974025974025976,
+      "sig": "***"
+    },
+    {
+      "scenario": "standard",
+      "pair": "B-C",
+      "p_raw": 2.8272826961498284e-11,
+      "p_bonf": 2.5445544265348453e-10,
+      "or": 0.03329752953813104,
+      "sig": "***"
+    },
+    {
+      "scenario": "complex",
+      "pair": "A-B",
+      "p_raw": 0.5570142153129808,
+      "p_bonf": 1.0,
+      "or": 0.8057498057498057,
+      "sig": "ns"
+    },
+    {
+      "scenario": "complex",
+      "pair": "A-C",
+      "p_raw": 1.3762137786043484e-17,
+      "p_bonf": 1.2385924007439135e-16,
+      "or": 0.05094905094905095,
+      "sig": "***"
+    },
+    {
+      "scenario": "complex",
+      "pair": "B-C",
+      "p_raw": 3.586855527956121e-15,
+      "p_bonf": 3.2281699751605087e-14,
+      "or": 0.06323185011709602,
+      "sig": "***"
+    }
+  ]
+}
